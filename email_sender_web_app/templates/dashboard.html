@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Tableau de Bord de Suivi des E-mails</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body { font-family: sans-serif; }
+        .container-fluid { padding-top: 2rem; }
+        .table-responsive { margin-top: 1rem; }
+        .badge-success { background-color: #28a745; }
+        .badge-secondary { background-color: #6c757d; }
+        .badge-info { background-color: #17a2b8; }
+        .status-col { width: 100px; text-align: center; }
+        .date-col { width: 180px; }
+        h1 { text-align: center; margin-bottom: 2rem; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <h1>Tableau de Bord de Suivi des E-mails</h1>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-hover">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Destinataire</th>
+                        <th>Sujet</th>
+                        <th class="date-col">Envoyé le</th>
+                        <th class="status-col">Statut</th>
+                        <th class="date-col">Ouvert le</th>
+                        <!-- <th>Clics</th> -->
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if emails %}
+                        {% for email in emails %}
+                        <tr>
+                            <td>{{ email.recipient }}</td>
+                            <td>{{ email.subject }}</td>
+                            <td class="date-col">{{ email.timestamp }}</td>
+                            <td class="status-col">
+                                {% if email.status == 'opened' %}
+                                    <span class="badge badge-success">Ouvert</span>
+                                {% else %}
+                                    <span class="badge badge-secondary">Envoyé</span>
+                                {% endif %}
+                            </td>
+                            <td class="date-col">{{ email.opened_at if email.opened_at else 'N/A' }}</td>
+                            <!-- <td>{{ email.clicks }}</td> -->
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center">Aucun e-mail suivi pour le moment.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        // Refresh la page toutes les 30 secondes pour mettre à jour les statuts
+        setTimeout(() => {
+            window.location.reload();
+        }, 30000);
+    </script>
+</body>
+</html>
